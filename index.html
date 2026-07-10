@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Government Polytechnic Kadipur Sultanpur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-2:#123262;
+    --amber:#E8A33D;
+    --amber-dark:#C97F1E;
+    --paper:#F6F4EE;
+    --paper-2:#EFEBE0;
+    --ink:#182233;
+    --slate:#5B6B82;
+    --green:#2E7D5B;
+    --line: rgba(11,37,69,0.14);
+    --white:#ffffff;
+    --radius: 4px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--navy);
+    line-height:1.15;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:0.06em;
+  }
+
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber-dark);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:2px;
+    background:var(--amber);
+    display:inline-block;
+  }
+
+  /* ============ BLUEPRINT GRID BACKGROUND ============ */
+  .blueprint{
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  /* corner bracket signature element */
+  .bracket-card{
+    position:relative;
+    border:1px solid var(--line);
+    background:var(--white);
+    padding:32px 26px;
+  }
+  .bracket-card::before,
+  .bracket-card::after{
+    content:"";
+    position:absolute;
+    width:16px;height:16px;
+    border-color:var(--amber);
+    border-style:solid;
+  }
+  .bracket-card::before{
+    top:-1px;left:-1px;
+    border-width:2px 0 0 2px;
+  }
+  .bracket-card::after{
+    bottom:-1px;right:-1px;
+    border-width:0 2px 2px 0;
+  }
+
+  /* ============ HEADER ============ */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(246,244,238,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 24px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand-mark{
+    width:42px;height:42px;
+    background:var(--navy);
+    color:var(--amber);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    flex-shrink:0;
+  }
+  .brand-text .name{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    color:var(--navy);
+  }
+  .brand-text .sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.68rem;
+    color:var(--slate);
+    letter-spacing:0.05em;
+  }
+
+  nav.links{
+    display:flex;
+    gap:28px;
+    align-items:center;
+  }
+  nav.links a{
+    font-size:0.92rem;
+    font-weight:500;
+    color:var(--navy);
+    position:relative;
+    padding:4px 0;
+  }
+  nav.links a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:0;height:2px;
+    background:var(--amber);
+    transition:width .25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-weight:600;
+    font-size:0.88rem;
+    padding:11px 22px;
+    border-radius:var(--radius);
+    border:1px solid transparent;
+    cursor:pointer;
+  }
+  .btn-primary{
+    background:var(--amber);
+    color:var(--navy);
+  }
+  .btn-primary:hover{background:var(--amber-dark);}
+  .btn-outline{
+    border-color:rgba(255,255,255,0.5);
+    color:var(--white);
+  }
+  .btn-outline:hover{background:rgba(255,255,255,0.12);}
+  .btn-outline-dark{
+    border-color:var(--navy);
+    color:var(--navy);
+  }
+  .btn-outline-dark:hover{background:var(--navy);color:var(--white);}
+
+  /* mobile nav toggle (checkbox hack, no JS) */
+  #nav-toggle{display:none;}
+  .hamburger{
+    display:none;
+    width:32px;height:24px;
+    flex-direction:column;
+    justify-content:space-between;
+    cursor:pointer;
+  }
+  .hamburger span{
+    height:2px;width:100%;
+    background:var(--navy);
+    display:block;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    background:var(--navy);
+    color:var(--white);
+    padding:96px 0 70px;
+    overflow:hidden;
+  }
+  .hero.blueprint{
+    background-color:var(--navy);
+    background-image:
+      linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-120px;top:-120px;
+    width:420px;height:420px;
+    border:1px solid rgba(232,163,61,0.35);
+    border-radius:50%;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    right:-40px;top:60px;
+    width:280px;height:280px;
+    border:1px solid rgba(232,163,61,0.2);
+    border-radius:50%;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:48px;
+    align-items:center;
+    position:relative;
+  }
+  .hero h1{
+    color:var(--white);
+    font-size:clamp(2rem, 4.4vw, 3.2rem);
+    font-weight:700;
+    margin-bottom:20px;
+  }
+  .hero h1 span{color:var(--amber);}
+  .hero p.lead{
+    color:rgba(255,255,255,0.78);
+    font-size:1.05rem;
+    max-width:52ch;
+    margin-bottom:32px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:44px;
+  }
+  .code-strip{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem;
+    color:rgba(255,255,255,0.6);
+  }
+  .code-strip span{
+    border:1px solid rgba(255,255,255,0.25);
+    padding:5px 10px;
+  }
+
+  .hero-panel{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.18);
+    padding:26px;
+    position:relative;
+  }
+  .hero-panel img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    margin-bottom:18px;
+  }
+  .hero-panel .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem;
+    color:var(--amber);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+    display:block;
+  }
+  .hero-panel h4{color:var(--white); font-size:1.05rem;}
+
+  /* stats bar */
+  .stats-bar{
+    background:var(--navy-2);
+    border-top:1px solid rgba(255,255,255,0.12);
+  }
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+  }
+  .stat{
+    text-align:center;
+    padding:26px 12px;
+    border-right:1px solid rgba(255,255,255,0.1);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:1.9rem;
+    color:var(--amber);
+  }
+  .stat .lbl{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem;
+    color:rgba(255,255,255,0.65);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-top:4px;
+  }
+
+  /* ============ SECTION GENERIC ============ */
+  section{padding:88px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .section-head h2{
+    font-size:clamp(1.6rem,3vw,2.3rem);
+  }
+  .section-head p{
+    color:var(--slate);
+    margin-top:14px;
+    font-size:1rem;
+  }
+  .section-alt{background:var(--paper-2);}
+
+  /* ============ ABOUT ============ */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .about-grid img{
+    width:100%;
+    border:1px solid var(--line);
+  }
+  .about-text p{
+    color:var(--slate);
+    margin-bottom:18px;
+  }
+  .quota-cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-top:22px;
+  }
+  .quota-card{
+    border:1px solid var(--line);
+    padding:16px 18px;
+    background:var(--white);
+  }
+  .quota-card .pct{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    color:var(--navy);
+    font-size:1.5rem;
+  }
+  .quota-card .desc{
+    font-size:0.82rem;
+    color:var(--slate);
+    margin-top:2px;
+  }
+
+  /* ============ ACADEMICS ============ */
+  .course-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .course-card .num{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--amber-dark);
+    font-size:0.78rem;
+    margin-bottom:14px;
+    display:block;
+  }
+  .course-card h3{
+    font-size:1.08rem;
+    margin-bottom:10px;
+  }
+  .course-card p{
+    color:var(--slate);
+    font-size:0.9rem;
+    margin-bottom:16px;
+  }
+  .course-card a{
+    font-size:0.82rem;
+    font-weight:600;
+    color:var(--navy);
+    border-bottom:2px solid var(--amber);
+    padding-bottom:2px;
+  }
+
+  /* ============ FEE TABLE ============ */
+  .fee-table-wrap{
+    overflow-x:auto;
+    border:1px solid var(--line);
+    background:var(--white);
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:680px;
+  }
+  thead th{
+    background:var(--navy);
+    color:var(--white);
+    text-align:left;
+    padding:14px 16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  tbody td{
+    padding:16px;
+    border-bottom:1px solid var(--line);
+    font-size:0.92rem;
+    color:var(--ink);
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:var(--paper-2);}
+  .badge-green{
+    color:var(--green);
+    font-weight:600;
+  }
+
+  /* ============ FACILITIES ============ */
+  .facility-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:16px;
+  }
+  .facility-card{
+    text-align:center;
+    padding:28px 14px;
+    border:1px solid var(--line);
+    background:var(--white);
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .facility-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--amber);
+  }
+  .facility-icon{
+    width:44px;height:44px;
+    margin:0 auto 14px;
+    color:var(--navy);
+  }
+  .facility-card h4{font-size:0.95rem;}
+
+  /* ============ PLACEMENT ============ */
+  .placement-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:22px;
+  }
+  .placement-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .placement-card img{
+    width:100%;height:170px;object-fit:cover;
+  }
+  .placement-card .body{padding:20px;}
+  .placement-card h4{font-size:1rem;margin-bottom:8px;}
+  .placement-card p{color:var(--slate); font-size:0.87rem;}
+
+  .placement-highlight{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    background:var(--navy);
+    color:var(--white);
+    padding:34px 36px;
+    margin-bottom:40px;
+  }
+  .placement-highlight .hstat{flex:1; min-width:140px;}
+  .placement-highlight .hstat .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    color:var(--amber);
+    font-size:2.1rem;
+  }
+  .placement-highlight .hstat .lbl{
+    font-size:0.82rem;
+    color:rgba(255,255,255,0.75);
+    margin-top:2px;
+  }
+
+  /* ============ CONTACT ============ */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  .contact-info-card{
+    display:flex;
+    gap:16px;
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .contact-info-card:last-child{border-bottom:none;}
+  .contact-info-card .ic{
+    width:40px;height:40px;
+    background:var(--navy);
+    color:var(--amber);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    font-weight:700;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .contact-info-card h4{font-size:0.95rem;margin-bottom:4px;}
+  .contact-info-card p, .contact-info-card a{
+    color:var(--slate);
+    font-size:0.9rem;
+  }
+  .map-frame{
+    border:1px solid var(--line);
+    height:100%;
+    min-height:340px;
+  }
+  .map-frame iframe{
+    width:100%;height:100%;
+    border:0;
+    min-height:340px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:var(--navy);
+    color:rgba(255,255,255,0.75);
+    padding:64px 0 26px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:36px;
+    padding-bottom:40px;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .footer-grid h4{
+    color:var(--white);
+    font-size:0.95rem;
+    margin-bottom:16px;
+  }
+  .footer-grid ul li{margin-bottom:10px;}
+  .footer-grid ul a{
+    font-size:0.88rem;
+    color:rgba(255,255,255,0.65);
+  }
+  .footer-grid ul a:hover{color:var(--amber);}
+  .footer-brand p{
+    font-size:0.88rem;
+    color:rgba(255,255,255,0.6);
+    margin:14px 0 18px;
+    max-width:38ch;
+  }
+  .social-row{display:flex; gap:10px;}
+  .social-row a{
+    width:34px;height:34px;
+    border:1px solid rgba(255,255,255,0.25);
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.78rem;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .social-row a:hover{border-color:var(--amber); color:var(--amber);}
+  .bottom-bar{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    padding-top:22px;
+    font-size:0.8rem;
+    color:rgba(255,255,255,0.5);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-panel{order:-1;}
+    .about-grid{grid-template-columns:1fr;}
+    .course-grid{grid-template-columns:repeat(2,1fr);}
+    .facility-grid{grid-template-columns:repeat(3,1fr);}
+    .placement-grid{grid-template-columns:1fr 1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  @media (max-width:760px){
+    nav.links{
+      position:fixed;
+      top:69px;left:0;right:0;
+      background:var(--paper);
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0;
+      padding:10px 24px 20px;
+      border-bottom:1px solid var(--line);
+      transform:translateY(-140%);
+      opacity:0;
+      transition:transform .3s ease, opacity .3s ease;
+    }
+    nav.links a{padding:12px 0; width:100%;}
+    nav.links .btn{margin-top:10px;}
+    #nav-toggle:checked ~ nav.links{
+      transform:translateY(0);
+      opacity:1;
+    }
+    .hamburger{display:flex;}
+    .stats-grid{grid-template-columns:1fr 1fr;}
+    .stat{border-bottom:1px solid rgba(255,255,255,0.1);}
+    .quota-cards{grid-template-columns:1fr;}
+    .course-grid{grid-template-columns:1fr;}
+    .facility-grid{grid-template-columns:1fr 1fr;}
+    .placement-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    section{padding:60px 0;}
+    .placement-highlight{padding:26px;}
+  }
+
+  @media (max-width:480px){
+    .hero{padding:76px 0 50px;}
+    .hero-ctas{flex-direction:column;}
+    .hero-ctas .btn{width:100%; justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <div class="brand-mark">GP</div>
+      <div class="brand-text">
+        <div class="name">Govt. Polytechnic</div>
+        <div class="sub">KADIPUR &middot; SULTANPUR</div>
+      </div>
+    </a>
+
+    <input type="checkbox" id="nav-toggle">
+    <nav class="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#academics">Academics</a>
+      <a href="#admission">Admission</a>
+      <a href="#facility">Facility</a>
+      <a href="#placement">Placement</a>
+      <a href="#contact">Contact</a>
+      <a href="https://admissions.nic.in/JEECUP/Applicant/root/Home.aspx" class="btn btn-primary" target="_blank" rel="noopener">Apply Now</a>
+    </nav>
+    <label for="nav-toggle" class="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </label>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero blueprint" id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Admission Open &middot; Session 2026&ndash;27</span>
+        <h1>Building engineers for <span>Sultanpur</span> and beyond.</h1>
+        <p class="lead">A Government of Uttar Pradesh polytechnic offering diploma programmes in Civil, Mechanical, Computer Science and Industrial Safety &mdash; taught through hands-on labs, live projects and industry-linked placement.</p>
+        <div class="hero-ctas">
+          <a href="https://admissions.nic.in/JEECUP/Applicant/root/Home.aspx" class="btn btn-primary" target="_blank" rel="noopener">Apply for 2026&ndash;27 &rarr;</a>
+          <a href="#academics" class="btn btn-outline">Explore Courses</a>
+        </div>
+        <div class="code-strip">
+          <span>JEECUP CODE &mdash; 2402G (Govt.)</span>
+          <span>JEECUP CODE &mdash; 2402P (PPP)</span>
+          <span>Est. 2024</span>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <img src="https://gpks.aicceds.org/image/01buildng.jpeg" alt="Government Polytechnic Kadipur Sultanpur campus building">
+        <span class="tag">Notice Board</span>
+        <h4>Campus Placement Drive &middot; Mahindra Tractor &amp; more on 23&ndash;24 March</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="num mono">04</div>
+          <div class="lbl">Diploma branches</div>
+        </div>
+        <div class="stat">
+          <div class="num mono">82</div>
+          <div class="lbl">Seats per branch</div>
+        </div>
+        <div class="stat">
+          <div class="num mono">350+</div>
+          <div class="lbl">Students placed</div>
+        </div>
+        <div class="stat">
+          <div class="num mono">2024</div>
+          <div class="lbl">Established</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow">About the institute</span>
+        <h2>A Public&ndash;Private Partnership model, built for outcomes.</h2>
+        <div class="about-text" style="margin-top:20px;">
+          <p>Government Polytechnic Kadipur Sultanpur runs under the Government Private Partnership (PPP) scheme of the Uttar Pradesh Directorate of Technical Education, combining public oversight with a privately-operated campus focused on quality delivery.</p>
+          <p>Every specialisation reserves 62.5% of seats (38 seats) under the fully government-funded quota, and 37.5% (22 seats) under the PPP self-financed quota &mdash; keeping technical education both accessible and well-resourced.</p>
+        </div>
+        <div class="quota-cards">
+          <div class="quota-card">
+            <div class="pct mono">62.5%</div>
+            <div class="desc">Government quota &middot; 38 seats &middot; Code 2402G</div>
+          </div>
+          <div class="quota-card">
+            <div class="pct mono">37.5%</div>
+            <div class="desc">PPP self-finance &middot; 22 seats &middot; Code 2402P</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="https://gpks.aicceds.org/image/gpks1.jpg" alt="Campus life at Government Polytechnic Kadipur Sultanpur">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACADEMICS ================= -->
+<section id="academics" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Academics</span>
+      <h2>Diploma programmes on offer</h2>
+      <p>Four industry-aligned branches, each combining core theory with practical, lab-based training.</p>
+    </div>
+    <div class="course-grid">
+      <div class="bracket-card course-card">
+        <span class="num mono">01 / CSE</span>
+        <h3>Computer Science &amp; Engineering</h3>
+        <p>Diploma programme since 2021, building technocrats skilled in both computer hardware and software.</p>
+        <a href="https://gpks.aicceds.org/academics-details.php">View details &rarr;</a>
+      </div>
+      <div class="bracket-card course-card">
+        <span class="num mono">02 / ME</span>
+        <h3>Mechanical Engineering</h3>
+        <p>One of the oldest, "evergreen" branches &mdash; consistently in demand across manufacturing industry.</p>
+        <a href="https://gpks.aicceds.org/academics-details.php">View details &rarr;</a>
+      </div>
+      <div class="bracket-card course-card">
+        <span class="num mono">03 / CE</span>
+        <h3>Civil Engineering</h3>
+        <p>Core engineering discipline covering design and execution of dams, bridges, highways and infrastructure.</p>
+        <a href="https://gpks.aicceds.org/academics-details.php">View details &rarr;</a>
+      </div>
+      <div class="bracket-card course-card">
+        <span class="num mono">04 / IS</span>
+        <h3>Industrial Safety</h3>
+        <p>One-year diploma covering safety engineering, occupational health, fire prevention and legislation.</p>
+        <a href="https://gpks.aicceds.org/courses.php">View details &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ADMISSION / FEE ================= -->
+<section id="admission">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Admission &amp; fees</span>
+      <h2>Tuition fee structure</h2>
+      <p>Fees for government and self-finance (PPP) seats, applicable across all branches.</p>
+    </div>
+    <div class="fee-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>S.N.</th>
+            <th>JEECUP code</th>
+            <th>Type</th>
+            <th>Seats</th>
+            <th>Tuition fee</th>
+            <th>Admission mode</th>
+            <th>Hostel fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="mono">2402G</td>
+            <td class="badge-green">Government</td>
+            <td>47 (38 Open + 9 EWS) + 4 Lateral Entry</td>
+            <td>&#8377;10,370 / year</td>
+            <td>JEECUP counselling only</td>
+            <td>&#8377;6,000/yr + &#8377;1,200/yr maintenance</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="mono">2402P</td>
+            <td>Govt. Self-Finance (PPP)</td>
+            <td>28 (22 Open + 6 EWS) + 3 Lateral Entry</td>
+            <td>&#8377;26,500 / year</td>
+            <td>JEECUP counselling &amp; direct admission</td>
+            <td>&#8377;6,000/yr + &#8377;1,200/yr maintenance</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:28px; display:flex; gap:16px; flex-wrap:wrap;">
+      <a href="https://admissions.nic.in/JEECUP/Applicant/root/Home.aspx" class="btn btn-primary" target="_blank" rel="noopener">Apply via JEECUP &rarr;</a>
+      <a href="https://gpks.aicceds.org/Scollership.php" class="btn btn-outline-dark">Scholarship information</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FACILITY ================= -->
+<section id="facility" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Campus facility</span>
+      <h2>Everything a residential technical campus needs</h2>
+    </div>
+    <div class="facility-grid">
+      <div class="facility-card">
+        <svg class="facility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-8h6v8"/></svg>
+        <h4>Hostel</h4>
+      </div>
+      <div class="facility-card">
+        <svg class="facility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <h4>Library</h4>
+      </div>
+      <div class="facility-card">
+        <svg class="facility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        <h4>Sports</h4>
+      </div>
+      <div class="facility-card">
+        <svg class="facility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="7" width="15" height="11" rx="1"/><path d="M16 10h3l3 3v4h-6z"/><circle cx="5.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg>
+        <h4>Transport</h4>
+      </div>
+      <div class="facility-card">
+        <svg class="facility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2v6L4 20a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L15 8V2"/><path d="M9 2h6"/></svg>
+        <h4>Labs</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLACEMENT ================= -->
+<section id="placement">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Placement cell</span>
+      <h2>Where our diplomas lead</h2>
+    </div>
+
+    <div class="placement-highlight">
+      <div class="hstat">
+        <div class="num mono">500+</div>
+        <div class="lbl">Rojgar Utsav participants</div>
+      </div>
+      <div class="hstat">
+        <div class="num mono">350</div>
+        <div class="lbl">Candidates placed</div>
+      </div>
+      <div class="hstat">
+        <div class="num mono">2</div>
+        <div class="lbl">Campus drives &middot; March 2026</div>
+      </div>
+      <div class="hstat">
+        <div class="num mono">Mahindra</div>
+        <div class="lbl">Tractor &amp; other recruiters</div>
+      </div>
+    </div>
+
+    <div class="placement-grid">
+      <div class="placement-card">
+        <img src="https://gpks.aicceds.org/image/gpks2.jpeg" alt="Campus placement drive">
+        <div class="body">
+          <h4>Campus Placement Drive</h4>
+          <p>Held 23 March 2026 under the leadership of Dr. Subodh Kant Singh, featuring recruiters including Mahindra Tractor.</p>
+        </div>
+      </div>
+      <div class="placement-card">
+        <img src="https://gpks.aicceds.org/image/gpks1.jpeg" alt="Second placement drive">
+        <div class="body">
+          <h4>Second Placement Drive</h4>
+          <p>A follow-up drive on 24 March 2026 continued campus recruitment across multiple technical branches.</p>
+        </div>
+      </div>
+      <div class="placement-card">
+        <img src="https://gpks.aicceds.org/image/gpks3.jpeg" alt="Rojgar Utsav">
+        <div class="body">
+          <h4>Rojgar Utsav</h4>
+          <p>Over 500 candidates participated in this employment fair; 350 were successfully placed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Contact us</span>
+      <h2>Visit or reach the campus</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-card">
+          <div class="ic">P</div>
+          <div>
+            <h4>Phone</h4>
+            <p><a href="tel:+919808857152">+91 98088 57152</a> &middot; <a href="tel:+919335645272">+91 93356 45272</a> &middot; <a href="tel:+919170212991">+91 91702 12991</a></p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="ic">E</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:admission@gpks.aicceds.org">admission@gpks.aicceds.org</a></p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="ic">A</div>
+          <div>
+            <h4>Campus address</h4>
+            <p>Baraura Khavajapur Akhandnagar, Kadipur, Sultanpur &ndash; 228171, Uttar Pradesh</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="ic">H</div>
+          <div>
+            <h4>Head office</h4>
+            <p>GPKS Children Hr. Secondary School Campus, in front of Deep Honda, Harbanshpur, Azamgarh &ndash; 276011</p>
+          </div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3580.2212013025583!2d82.58804007541477!3d26.189481677085567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjbCsDExJzIyLjEiTiA4MsKwMzUnMjYuMiJF!5e0!3m2!1sen!2sin!4v1780655538785!5m2!1sen!2sin" loading="lazy" allowfullscreen title="Campus location map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand" style="gap:12px;">
+          <div class="brand-mark">GP</div>
+          <div>
+            <div style="color:#fff; font-family:'Space Grotesk',sans-serif; font-weight:700;">Govt. Polytechnic</div>
+            <div class="mono" style="font-size:0.68rem; color:rgba(255,255,255,0.6);">KADIPUR &middot; SULTANPUR</div>
+          </div>
+        </div>
+        <p>Established by the Government of Uttar Pradesh in 2024 for the public benefit, under the PPP technical education model.</p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/profile.php?id=61561687480037" target="_blank" rel="noopener">FB</a>
+          <a href="https://www.twitter.com" target="_blank" rel="noopener">X</a>
+          <a href="https://instagram.com/?lang=en" target="_blank" rel="noopener">IG</a>
+          <a href="https://linkedin.com/?lang=en" target="_blank" rel="noopener">IN</a>
+        </div>
+      </div>
+      <div>
+        <h4>Academics</h4>
+        <ul>
+          <li><a href="https://gpks.aicceds.org/lab.php">Labs</a></li>
+          <li><a href="https://gpks.aicceds.org/hostel.php">Hostel</a></li>
+          <li><a href="https://gpks.aicceds.org/library.php">Library</a></li>
+          <li><a href="https://gpks.aicceds.org/courses.php">Courses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Institute</h4>
+        <ul>
+          <li><a href="#about">About us</a></li>
+          <li><a href="https://gpks.aicceds.org/faq.php">FAQ</a></li>
+          <li><a href="https://gpks.aicceds.org/events.php">Events</a></li>
+          <li><a href="https://gpks.aicceds.org/Grievance.php">Grievance redressal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Admission</h4>
+        <ul>
+          <li><a href="https://gpks.aicceds.org/diploma-admission.php">Admission process</a></li>
+          <li><a href="https://gpks.aicceds.org/Scollership.php">Scholarship</a></li>
+          <li><a href="https://gpks.aicceds.org/placement.php">Placement cell</a></li>
+          <li><a href="#contact">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <span>&copy; 2026 Government Polytechnic Kadipur Sultanpur. All rights reserved.</span>
+      <span>Designed &middot; Department of Computer Science &amp; Engineering</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
